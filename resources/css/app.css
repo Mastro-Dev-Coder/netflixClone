@@ -1,0 +1,670 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Sora', 'Segoe UI', 'Trebuchet MS', ui-sans-serif, sans-serif;
+
+    --color-netflix-red: var(--primary-color);
+    --color-netflix-black: #0b0b0f;
+    --color-netflix-panel: #141419;
+    --color-netflix-muted: #b8bcc6;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --primary-color: #e50914;
+    --surface-0: #090a0f;
+    --surface-1: #10121a;
+    --surface-2: #171a23;
+    --text-1: #f8f9fb;
+    --text-2: #b8bcc6;
+    --line: rgba(255, 255, 255, 0.12);
+    --glow: color-mix(in srgb, var(--primary-color) 45%, transparent);
+}
+
+body {
+    background:
+        radial-gradient(1200px circle at 0% 0%, color-mix(in srgb, var(--primary-color) 18%, transparent), transparent 50%),
+        radial-gradient(900px circle at 100% 0%, rgba(0, 140, 255, 0.15), transparent 48%),
+        linear-gradient(180deg, #06070a, #0a0c12 32%, #07080d 100%);
+    color: var(--text-1);
+    min-height: 100vh;
+}
+
+body.light {
+    --surface-0: #f7f9fc;
+    --surface-1: #ffffff;
+    --surface-2: #edf0f5;
+    --text-1: #151821;
+    --text-2: #475067;
+    --line: rgba(16, 24, 40, 0.12);
+    background:
+        radial-gradient(1000px circle at 0% 0%, color-mix(in srgb, var(--primary-color) 10%, transparent), transparent 45%),
+        linear-gradient(180deg, #f2f4f8 0%, #f8f9fc 100%);
+}
+
+.glass-nav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(180deg, rgba(10, 11, 16, 0.9), rgba(10, 11, 16, 0.55));
+    border-bottom: 1px solid var(--line);
+}
+
+.section-shell {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+}
+
+.admin-shell {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+}
+
+.movie-hero-overlay {
+    background:
+        linear-gradient(92deg, rgba(9, 10, 15, 0.96) 0%, rgba(9, 10, 15, 0.72) 36%, rgba(9, 10, 15, 0.2) 72%, rgba(9, 10, 15, 0.05) 100%),
+        linear-gradient(180deg, rgba(8, 9, 13, 0.08) 0%, rgba(8, 9, 13, 0.92) 100%);
+}
+
+.movie-tile {
+    border-radius: 0.85rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.movie-tile:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 72%, #ffffff 28%));
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.2rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn-soft {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    font-weight: 600;
+}
+
+.btn-soft.is-active {
+    background: var(--primary-color, #e50914);
+    border-color: var(--primary-color, #e50914);
+    color: #fff;
+}
+
+.profile-trigger {
+    background: color-mix(in srgb, var(--secondary-color, #141414) 82%, #ffffff 18%);
+}
+
+.profile-menu {
+    background: color-mix(in srgb, var(--secondary-color, #141414) 88%, #050507 12%);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.45);
+}
+
+.profile-item {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-item:hover {
+    background: color-mix(in srgb, var(--primary-color, #e50914) 22%, #ffffff 6%);
+}
+
+.list-toggle-btn {
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.25rem 0.65rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.list-toggle-btn:hover {
+    transform: translateY(-1px);
+}
+
+.list-toggle-btn.is-active {
+    background: var(--primary-color, #e50914);
+    border-color: var(--primary-color, #e50914);
+    color: #fff;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary-color, #e50914) 70%, #fff 30%);
+}
+
+.text-muted {
+    color: var(--text-2);
+}
+
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 30%, transparent);
+}
+
+.bg-netflix-red {
+    background-color: var(--primary-color) !important;
+}
+
+.text-netflix-red {
+    color: var(--primary-color) !important;
+}
+
+.border-netflix-red {
+    border-color: var(--primary-color) !important;
+}
+
+.hover\:bg-netflix-red:hover,
+.hover\:bg-netflix-red-hover:hover {
+    background-color: var(--primary-color) !important;
+}
+
+.hover\:text-netflix-red:hover {
+    color: var(--primary-color) !important;
+}
+
+.focus\:border-netflix-red:focus {
+    border-color: var(--primary-color) !important;
+}
+
+.focus\:ring-netflix-red:focus {
+    --tw-ring-color: var(--primary-color) !important;
+}
+
+.focus\:ring-netflix-red\/20:focus {
+    --tw-ring-color: color-mix(in srgb, var(--primary-color) 20%, transparent) !important;
+}
+
+.bg-netflix-red\/10 {
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent) !important;
+}
+
+.bg-netflix-red\/20 {
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent) !important;
+}
+
+.bg-netflix-red\/30 {
+    background-color: color-mix(in srgb, var(--primary-color) 30%, transparent) !important;
+}
+
+.shadow-netflix-red\/20 {
+    --tw-shadow-color: color-mix(in srgb, var(--primary-color) 20%, transparent) !important;
+}
+
+.from-netflix-red {
+    --tw-gradient-from: var(--primary-color) var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: color-mix(in srgb, var(--primary-color) 0%, transparent) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.to-netflix-red {
+    --tw-gradient-to: var(--primary-color) var(--tw-gradient-to-position) !important;
+}
+
+.hover\:from-netflix-red-hover:hover {
+    --tw-gradient-from: color-mix(in srgb, var(--primary-color) 86%, #000000 14%) var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: color-mix(in srgb, var(--primary-color) 0%, transparent) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Streamit-style Hero Section */
+.hero-gradient-main {
+    background: linear-gradient(90deg, rgba(15, 15, 15, 0.95) 0%, rgba(15, 15, 15, 0.7) 35%, rgba(15, 15, 15, 0.3) 70%, transparent 100%);
+}
+
+.hero-bg-zoom {
+    animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Streamit Buttons */
+.streamit-btn-primary {
+    @apply bg-white text-black font-bold rounded-lg transition-all duration-300;
+}
+
+.streamit-btn-primary:hover {
+    @apply bg-gray-200 shadow-lg shadow-white/20;
+    transform: translateY(-2px);
+}
+
+.streamit-btn-secondary {
+    @apply bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg border border-white/20 transition-all duration-300;
+}
+
+.streamit-btn-secondary:hover {
+    @apply bg-white/20 border-white/30;
+    transform: translateY(-2px);
+}
+
+.streamit-btn-icon {
+    @apply bg-white/10 backdrop-blur-sm rounded-full transition-all duration-300 border border-white/10;
+}
+
+.streamit-btn-icon:hover {
+    @apply bg-white/20 border-white/20;
+    transform: scale(1.1);
+}
+
+.streamit-btn-icon.is-active {
+    @apply bg-netflix-red border-netflix-red;
+}
+
+/* Badge animations */
+.badge-item {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+.badge-item:nth-child(1) { animation-delay: 0.1s; }
+.badge-item:nth-child(2) { animation-delay: 0.2s; }
+.badge-item:nth-child(3) { animation-delay: 0.3s; }
+.badge-item:nth-child(4) { animation-delay: 0.4s; }
+.badge-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero dot */
+.hero-dot {
+    transition: all 0.3s ease;
+}
+
+/* Line clamp */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Streamit Movie Cards */
+.streamit-movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.streamit-movie-card:hover {
+    transform: translateY(-8px);
+    z-index: 10;
+}
+
+/* Drop shadow for hero title */
+.drop-shadow-lg {
+    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes fadeRise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-rise {
+    animation: fadeRise 0.6s ease both;
+}
+
+@media (max-width: 1024px) {
+    .glass-nav {
+        background: rgba(10, 11, 16, 0.92);
+    }
+}
+
+/* Tab Styles for Movie Details */
+.tab-btn {
+    transition: color 0.2s, border-color 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: white;
+    border-bottom-color: var(--primary-color);
+}
+
+.streamit-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+}
+
+.detail-card {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.5rem;
+}
+
+.detail-card span {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.cast-card {
+    transition: background-color 0.2s;
+}
+
+.cast-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Streamit Movie Card Enhanced Hover - Home Page */
+.streamit-movie-card .group-hover\\:scale-110 {
+    transition: transform 0.3s ease;
+}
+
+.streamit-movie-card:hover .group-hover\\:scale-110 {
+    transform: scale(1.1);
+}
+
+.streamit-movie-card .group-hover\\:opacity-100 {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.streamit-movie-card:hover .group-hover\\:opacity-100 {
+    opacity: 1;
+}
+
+.streamit-movie-card .group-hover\\:scale-0 {
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.streamit-movie-card:hover .group-hover\\:scale-100 {
+    transform: scale(1);
+}
+
+/* List icon toggle */
+.list-icon-added {
+    display: none;
+}
+
+.list-toggle-btn.is-active .list-icon {
+    display: none;
+}
+
+.list-toggle-btn.is-active .list-icon-added {
+    display: block;
+}
+
+[data-list-btn].is-active .list-icon {
+    display: none;
+}
+
+[data-list-btn].is-active .list-icon-added {
+    display: block;
+}
+
+/* Carousel Arrow Styles */
+.carousel-arrow {
+    z-index: 20;
+}
+
+.carousel-arrow:hover svg {
+    transform: scale(1.1);
+}
+
+.carousel-arrow svg {
+    transition: transform 0.2s ease;
+}
+
+/* Hide arrows on touch devices */
+@media (hover: none) {
+    .carousel-arrow {
+        display: none;
+    }
+}
+
+/* Hero Carousel Styles */
+.hero-slide {
+    pointer-events: none;
+}
+
+.hero-slide.opacity-100 {
+    pointer-events: auto;
+}
+
+/* Hero Navigation Arrows - Modern & Professional */
+.hero-nav-arrow {
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-nav-arrow:hover {
+    backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 30px rgba(229, 9, 20, 0.4), 0 0 20px rgba(229, 9, 20, 0.2);
+}
+
+.hero-nav-arrow:hover svg {
+    transform: scale(1.2);
+}
+
+.hero-nav-arrow svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide default scroll indicator when carousel is active */
+#hero-carousel:has(.hero-nav-arrow) + .trailer-modal + section .scroll-indicator,
+#hero-carousel:has(.hero-nav-arrow) ~ .trailer-modal + section .scroll-indicator {
+    display: none;
+}
+
+.hero-dot {
+    transition: all 0.3s ease;
+}
+
+.hero-dot:hover {
+    transform: scale(1.3);
+}
+
+/* Enhanced Watch Page Styles */
+.watch-hero-gradient {
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.4) 0%, 
+        rgba(0, 0, 0, 0.1) 30%,
+        rgba(0, 0, 0, 0.6) 70%,
+        rgba(15, 15, 15, 1) 100%
+    );
+}
+
+.watch-content-section {
+    background: linear-gradient(180deg, 
+        #0f0f0f 0%,
+        #141414 50%,
+        #0f0f0f 100%
+    );
+}
+
+/* Enhanced Movie Info Card */
+.watch-movie-info {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Enhanced Tabs */
+.watch-tabs {
+    position: relative;
+}
+
+.watch-tabs::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        transparent 100%
+    );
+}
+
+/* Related Movies Grid */
+.related-movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Review Cards */
+.review-card {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(255, 255, 255, 0.01) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.review-card:hover {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Star Rating Animation */
+.star-btn {
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Sidebar Related Movies */
+.related-sidebar-item {
+    transition: background-color 0.2s ease;
+}
+
+.related-sidebar-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Player Controls Enhancement */
+.player-overlay {
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0) 80%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+}
+
+/* Center Play Button Glow */
+.center-play-btn {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.center-play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
+}
+
+/* Progress Bar Enhanced */
+.progress-container {
+    transition: height 0.2s ease;
+}
+
+.progress-container:hover {
+    height: 6px;
+}
+
+.progress-container:hover .progress-thumb {
+    opacity: 1 !important;
+    width: 16px;
+    height: 16px;
+}
+
+/* Control Buttons Enhanced */
+.control-btn {
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.control-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Fullscreen specific styles */
+:fullscreen .player-overlay,
+:-webkit-full-screen .player-overlay {
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0) 15%,
+        rgba(0, 0, 0, 0) 85%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+}
+
+/* Action Buttons Row */
+.watch-action-buttons {
+    gap: 1rem;
+}
+
+.watch-action-buttons button,
+.watch-action-buttons a {
+    transition: all 0.2s ease;
+}
+
+.watch-action-buttons button:hover,
+.watch-action-buttons a:hover {
+    transform: translateY(-2px);
+}
